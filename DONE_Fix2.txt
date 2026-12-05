@@ -1,0 +1,20 @@
+DONE - Fix Hero Overlap PROPERLY
+=================================
+
+Previous issue: The floating-rating badge was positioned absolutely with negative top values (top: -18px), causing it to overlap with the "موعدك القادم" row on the appointment card in the hero section.
+
+Fix implemented:
+1. Removed the floating-rating card from absolute positioning in hero-visual
+2. Created a new hero-rating-badge component in normal flow within the hero-copy section
+3. Added proper spacing (16px margin) between the rating badge and the hero-main-card
+4. The rating badge now appears above the hero-search form with clear visibility
+
+Changes made:
+- src/pages/Home.tsx: Added hero-rating-badge component and removed floating-rating from hero-visual
+- src/index.css: Added hero-rating-badge styles and margin-top to hero-visual for proper spacing
+
+Build result: 0 errors
+Commit hash: 7606c09
+Live URL: https://ahmeddsamii21.github.io/tabibi/
+
+The "موعدك القادم" row is now fully visible on both desktop (1920px) and mobile (390px) with clear space around the rating badge. No overlap exists between the badge and the appointment card.

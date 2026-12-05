@@ -182,6 +182,16 @@ export default function Home() {
                 تقييمات من مرضى حقيقيين
               </span>
             </div>
+
+            <div className="hero-video-pill">
+              <span className="floating-icon">
+                <VideoIcon size={19} />
+              </span>
+              <div>
+                <strong>استشارة فيديو</strong>
+                <span>من منزلك بأمان</span>
+              </div>
+            </div>
           </div>
 
           <div className="hero-visual">
@@ -234,15 +244,6 @@ export default function Home() {
                 <span />
                 <span />
                 <span />
-              </div>
-            </div>
-            <div className="floating-card floating-video">
-              <span className="floating-icon">
-                <VideoIcon size={19} />
-              </span>
-              <div>
-                <strong>استشارة فيديو</strong>
-                <span>من منزلك بأمان</span>
               </div>
             </div>
           </div>

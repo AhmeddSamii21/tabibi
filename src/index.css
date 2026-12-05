@@ -1038,8 +1038,43 @@ textarea::placeholder,
 .hero-barcode span:nth-child(3n + 1) { height: 62%; }
 .hero-barcode span:nth-child(3n + 2) { height: 82%; }
 
+.hero-video-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 13px;
+  box-shadow: var(--shadow-md);
+  margin-top: 18px;
+  max-width: 280px;
+}
+
+.hero-video-pill strong {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--text-strong);
+}
+
+.hero-video-pill span:not(.floating-icon) {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.hero-video-pill .floating-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
 .floating-card {
-  position: absolute;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -1083,16 +1118,6 @@ textarea::placeholder,
 .floating-rating {
   top: -18px;
   inset-inline-start: -20px;
-}
-
-.floating-video {
-  bottom: -16px;
-  inset-inline-end: -22px;
-}
-
-.floating-video .floating-icon {
-  background: var(--accent-soft);
-  color: var(--accent);
 }
 
 /* stats */
