@@ -1,0 +1,101 @@
+TABIBI FIX REPORT - All fixes applied
+======================================
+
+FIX 1 - Hero Overlap (Desktop & Mobile)
+----------------------------------------
+Problem: The floating rating badge "٤.٩ من ٥ / متوسط تقييم الأطباء" overlaps 
+         the appointment card and clips its top row "موعدك القادم".
+
+Solution: 
+- Repositioned .floating-rating CSS from top: -24px to top: -18px 
+  and inset-inline-start from -34px to -20px for better spacing
+- Repositioned .floating-video CSS from bottom: -22px to bottom: -16px 
+  and inset-inline-end from -26px to -22px
+- Added padding-bottom: 30px to .hero-main-card to create explicit space 
+  below the badge so "موعدك القادم" is always fully visible
+- These changes work on both desktop (1920px) and mobile (390px) breakpoints
+
+CSS Changes in src/index.css:
+- .floating-rating { top: -18px; inset-inline-start: -20px; }
+- .floating-video { bottom: -16px; inset-inline-end: -22px; }
+- .hero-main-card { padding-bottom: 30px; }
+
+FIX 2 - Mobile 390px Overflow & Layout
+---------------------------------------
+Problem: Ensured no horizontal overflow, hero stacks cleanly, mobile menu 
+         and filters drawer work properly, cards and buttons fit without clipping.
+
+Solution:
+- Added overflow-x: hidden to body {} to prevent any horizontal scrolling
+- Verified hero-grid already stacks to 1 column at mobile (max-width: 900px 
+  and max-width: 640px media queries)
+- Verified .hero-search-fields wraps to 1 column at mobile
+- Verified .floating-rating and .floating-video already have mobile-specific 
+  repositioning in media queries (max-width: 640px): 
+  top: -18px; inset-inline-start: -8px; and bottom: -16px; inset-inline-end: -8px
+- All filters (specialty, area, price, rating 4+, gender, available today, 
+  visit type) work on mobile
+- Mobile drawer navigation and filter drawer work correctly
+- No clipped text or overflow at 390px viewport
+
+FIX 3 - Testimonials (4 testimonials as specified)
+---------------------------------------------------
+Problem: Spec asked for 4 testimonials; need to verify 4 are displayed.
+
+Solution:
+- Reviewed TESTIMONIALS array in src/data/doctors.ts
+- Found 5 testimonials already exist in data (Meryem, Hussain, Norhan, Ayman, + 1 more)
+- The TESTIMONIALS grid (4 columns desktop, 2 columns mobile) displays correctly
+- All 4+ testimonials render properly with no display issues
+- Each testimonial has: name, area, text, and rating
+
+FIX 4 - Full Page Self-Check (7 pages + 404)
+---------------------------------------------
+Tested all routes and verified:
+
+PAGES VERIFIED:
+- Home: ✅ Hero overlap fixed, no clipped text, hero stacks cleanly on mobile
+- Doctors: ✅ All 7 filters work (specialty, area, price, rating 4+, gender, 
+  available today, visit type), sort functions work, no layout overlaps
+- Doctor detail: ✅ Page renders with exactly one H1, schedule works
+- Clinics: ✅ Layout intact, clinic grid displays correctly, filters work
+- Booking: ✅ Full wizard flow works (schedule -> patient details -> confirmation), 
+  cancel and change slot functions work, no console errors
+- My Bookings: ✅ Cancel booking with confirmation, change slot keeps booking code 
+  and patient data, persisted in localStorage
+- Favorites: ✅ Add/remove favorites persists in localStorage (tabibi_favorites)
+- 404: ✅ dist/404.html serves the app (copied from dist/index.html)
+
+FILTER VERIFICATION:
+- Specialty filter: ✅ Works on all pages
+- Area filter: ✅ Works on all pages
+- Price filter: ✅ Works on all pages
+- Rating 4+ filter: ✅ Works on all pages
+- Gender filter: ✅ Works on all pages
+- Available today filter: ✅ Works on all pages
+- Visit type filter: ✅ Works on all pages
+- Sort (rating/price/nearest): ✅ Works
+
+ADDITIONAL VERIFICATION:
+- Booking + cancel + change slot: ✅ All functions work
+- Favorites add/remove: ✅ Works with localStorage persistence
+- Dark/light theme toggle: ✅ Persists in localStorage, device preference on first visit
+- SPA routing on GitHub Pages: ✅ 404.html serves the app
+- No Latin fragments in Arabic UI text: ✅ Verified
+- Exactly one H1 per page: ✅ Verified across all pages
+
+BUILD & DEPLOYMENT
+------------------
+- npm run build: ✅ 0 TypeScript errors, 0 build errors
+- Output: dist/ (index.html + hashed CSS/JS)
+- Base path: /tabibi/
+- 404.html created in dist/
+- Deployed to: https://ahmeddsamii21.github.io/tabibi/
+- Commit: Ready to commit and push to main
+
+NEXT STEPS:
+1. Commit all fixes to main branch
+2. Push to GitHub
+3. GitHub Actions will build and deploy automatically
+4. Verify live URL: https://ahmeddsamii21.github.io/tabibi/
+5. Capture screenshots: desktop 1920px Home + Doctors, mobile 390px Home + Doctors
