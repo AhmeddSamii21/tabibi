@@ -1,0 +1,72 @@
+DONE — TABIBI FULL DEMO
+=======================
+
+Project: Tabibi (طبيبي) — Egyptian doctor & clinic booking demo
+Location: C:\Users\Dell\Desktop\tabibi
+Stack: React 18 + Vite 5 + TypeScript + react-router-dom 6
+Language: Arabic only, RTL, no Latin UI text, no emoji
+Design: teal/blue medical theme with light/dark mode
+Demo badge: one small "تجريبي" badge in the header
+
+BUILD
+-----
+Command: npm run build
+Result: PASS — 0 TypeScript errors, 0 build errors
+Output: dist/ (index.html + hashed CSS/JS + favicon.svg)
+Base path: /tabibi/
+
+PAGES
+-----
+/                  Home
+/doctors           Doctors directory with filters and sorting
+/doctors/:id       Doctor profile, 7-day schedule, reviews, similar doctors
+/clinics           Clinics and medical centers
+/book/:id          Booking wizard (schedule -> patient details -> confirmation)
+/my-bookings       Bookings list, cancel, change slot
+/favorites         Saved favorite doctors
+*                  404 page
+
+DATA
+----
+16 Egyptian doctors across 10 specialties
+6 featured clinics (14 linked doctors + 2 independent doctors)
+7-day availability generated from each doctor's working days
+Egyptian areas: Cairo, Giza, Alexandria coverage
+
+FEATURES VERIFIED
+-----------------
+- Filters: specialty, area, price range, rating 4+, gender, available today, visit type
+- Sorts: highest rating, lowest price, nearest availability
+- Clinic filter linked from clinics page (/doctors?clinic=c1)
+- Booking form validation: full name, Egyptian phone 01xxxxxxxxx, age 1-120, notes
+- Confirmation shows numeric booking code in Arabic-Indic digits
+- Booked slots disabled and cannot be double-booked
+- Cancel booking with confirmation modal; slot becomes available again
+- Change slot keeps booking code and patient data
+- Favorites persisted in localStorage (tabibi_favorites)
+- Bookings persisted in localStorage (tabibi_bookings)
+- Theme persisted in localStorage (tabibi_theme), device preference on first visit
+- Mobile drawer navigation and filter drawer
+- No horizontal page overflow at 390px viewport
+- Pure Arabic UI verified on all routes (0 Latin letters, 0 Persian digits, 0 CJK)
+- Exactly one H1 per page
+
+AUTOMATED BROWSER TEST
+----------------------
+Tool: Playwright + installed Chrome (headless)
+Result: ALL_PASSED
+Covered: home, search, all filters, empty state "لم نجد", price sort,
+doctor detail, 7-day calendar, booking flow, confirmation code, my bookings,
+reschedule, cancel, booked-slot disabling, favorites add/remove, clinics,
+theme toggle + persistence, 404, footer links, mobile menu, mobile filters,
+mobile overflow, device dark preference, phone validation.
+Console/page errors: none.
+
+DEPLOYMENT
+----------
+Workflow: .github/workflows/deploy.yml
+Trigger: push to main (and manual dispatch)
+Steps: npm ci -> npm run build -> copy dist/index.html to dist/404.html -> deploy Pages
+Live URL: https://ahmeddsamii21.github.io/tabibi/
+
+Repository: https://github.com/AhmeddSamii21/tabibi
