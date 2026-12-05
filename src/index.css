@@ -807,11 +807,47 @@ textarea::placeholder,
   color: var(--gold);
 }
 
+.hero-rating-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 13px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 18px;
+}
+
+.hero-rating-badge strong {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--text-strong);
+}
+
+.hero-rating-badge span:not(.rating-badge-icon) {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.rating-badge-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
 .hero-visual {
   position: relative;
   max-width: 430px;
   justify-self: center;
   width: 100%;
+  margin-top: 16px;
 }
 
 .hero-main-card {

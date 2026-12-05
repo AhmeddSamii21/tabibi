@@ -105,6 +105,16 @@ export default function Home() {
               موعدك في العيادة أو عبر جلسة فيديو بضغطة واحدة.
             </p>
 
+            <div className="hero-rating-badge">
+              <span className="rating-badge-icon">
+                <StarIcon size={19} />
+              </span>
+              <div>
+                <strong>{formatRating(4.9)} من ٥</strong>
+                <span>متوسط تقييم الأطباء</span>
+              </div>
+            </div>
+
             <form className="hero-search" onSubmit={handleSearch}>
               <div className="hero-search-header">
                 <SearchIcon size={19} />
@@ -224,15 +234,6 @@ export default function Home() {
                 <span />
                 <span />
                 <span />
-              </div>
-            </div>
-            <div className="floating-card floating-rating">
-              <span className="floating-icon">
-                <StarIcon size={19} />
-              </span>
-              <div>
-                <strong>{formatRating(4.9)} من ٥</strong>
-                <span>متوسط تقييم الأطباء</span>
               </div>
             </div>
             <div className="floating-card floating-video">
